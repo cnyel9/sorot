@@ -130,7 +130,7 @@ function Get-BarCropRect {
     param($Window, [int]$OriginX, [int]$OriginY)
     # Bar perekam berada di tengah bawah jendela Sorot.
     $cropWidth = [Math]::Min(1280, $Window.Width)
-    $cropHeight = [Math]::Min(260, $Window.Height)
+    $cropHeight = [Math]::Min(130, $Window.Height)
     $x = $OriginX + [int](($Window.Width - $cropWidth) / 2)
     $y = $OriginY + $Window.Height - $cropHeight
     return New-Object System.Drawing.Rectangle($x, $y, $cropWidth, $cropHeight)
