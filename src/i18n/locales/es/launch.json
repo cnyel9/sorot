@@ -42,18 +42,7 @@
 		"pause": "Pausa",
 		"stop": "Detener",
 		"cancel": "Cancelar",
-		"more": "Más",
-		"update": {
-			"update": "Actualizar",
-			"updated": "Actualizado",
-			"idleTitle": "Buscar actualizaciones.",
-			"checkingTitle": "Buscando actualizaciones...",
-			"downloadingTitle": "Descargando actualización...",
-			"errorTitle": "La comprobación de actualizaciones falló. Haz clic para reintentar.",
-			"upToDateTitle": "Sorot {{version}} está actualizado.",
-			"availableTitle": "Sorot {{version}} está disponible.",
-			"availableGenericTitle": "Hay una actualización disponible."
-		}
+		"more": "Más"
 	},
 	"sourceSelector": {
 		"loadingSources": "Cargando fuentes...",

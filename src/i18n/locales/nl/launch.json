@@ -42,18 +42,7 @@
 		"pause": "Pauzeren",
 		"stop": "Stoppen",
 		"cancel": "Annuleren",
-		"more": "Meer",
-		"update": {
-			"update": "Bijwerken",
-			"updated": "Bijgewerkt",
-			"idleTitle": "Controleer op updates.",
-			"checkingTitle": "Controleren op updates...",
-			"downloadingTitle": "Update downloaden...",
-			"errorTitle": "Updatecontrole mislukt. Klik om opnieuw te proberen.",
-			"upToDateTitle": "Sorot {{version}} is up-to-date.",
-			"availableTitle": "Sorot {{version}} is beschikbaar.",
-			"availableGenericTitle": "Er is een update beschikbaar."
-		}
+		"more": "Meer"
 	},
 	"sourceSelector": {
 		"loadingSources": "Bronnen laden...",

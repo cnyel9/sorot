@@ -42,18 +42,7 @@
 		"pause": "Pause",
 		"stop": "Stopp",
 		"cancel": "Abbrechen",
-		"more": "Mehr",
-		"update": {
-			"update": "Aktualisieren",
-			"updated": "Aktualisiert",
-			"idleTitle": "Nach Updates suchen.",
-			"checkingTitle": "Nach Updates suchen...",
-			"downloadingTitle": "Update wird heruntergeladen...",
-			"errorTitle": "Update-Prüfung fehlgeschlagen. Klicken Sie hier, um es erneut zu versuchen.",
-			"upToDateTitle": "Sorot {{version}} ist auf dem neuesten Stand.",
-			"availableTitle": "Sorot {{version}} ist verfügbar.",
-			"availableGenericTitle": "Ein Update ist verfügbar."
-		}
+		"more": "Mehr"
 	},
 	"sourceSelector": {
 		"loadingSources": "Quellen werden geladen...",

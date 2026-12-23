@@ -42,18 +42,7 @@
 		"pause": "Pause",
 		"stop": "Arrêter",
 		"cancel": "Annuler",
-		"more": "Plus",
-		"update": {
-			"update": "Mettre à jour",
-			"updated": "Mis à jour",
-			"idleTitle": "Vérifier les mises à jour.",
-			"checkingTitle": "Vérification des mises à jour...",
-			"downloadingTitle": "Téléchargement de la mise à jour...",
-			"errorTitle": "Échec de la vérification des mises à jour. Cliquez pour réessayer.",
-			"upToDateTitle": "Sorot {{version}} est à jour.",
-			"availableTitle": "Sorot {{version}} est disponible.",
-			"availableGenericTitle": "Une mise à jour est disponible."
-		}
+		"more": "Plus"
 	},
 	"sourceSelector": {
 		"loadingSources": "Chargement des sources...",

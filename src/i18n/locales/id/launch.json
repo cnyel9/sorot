@@ -51,17 +51,6 @@
 		"stop": "Berhenti",
 		"turnOffMicrophone": "Matikan Mikrofon",
 		"turnOffWebcam": "Matikan Webcam",
-		"update": {
-			"availableGenericTitle": "Ada pembaruan yang tersedia.",
-			"availableTitle": "Sorot {{version}} sudah tersedia.",
-			"checkingTitle": "Memeriksa pembaruan...",
-			"downloadingTitle": "Mengunduh pembaruan...",
-			"errorTitle": "Pemeriksaan pembaruan gagal. Klik untuk mencoba lagi.",
-			"idleTitle": "Periksa pembaruan.",
-			"upToDateTitle": "Sorot {{version}} sudah versi terbaru.",
-			"update": "Perbarui",
-			"updated": "Sudah Diperbarui"
-		},
 		"webcam": "Webcam",
 		"window": "Jendela",
 		"windows": "Jendela"
