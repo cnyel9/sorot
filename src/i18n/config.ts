@@ -1,19 +1,8 @@
 export const DEFAULT_LOCALE = "en" as const;
 export const INITIAL_LOCALE = "id" as const;
 
-export const SUPPORTED_LOCALES = [
-	"id",
-	"en",
-	"es",
-	"fr",
-	"de",
-	"it",
-	"nl",
-	"ko",
-	"pt-BR",
-	"zh-CN",
-	"zh-TW",
-] as const;
+// Sorot hanya menyediakan dua bahasa antarmuka: Bahasa Indonesia dan English.
+export const SUPPORTED_LOCALES = ["id", "en"] as const;
 
 export const I18N_NAMESPACES = [
 	"common",

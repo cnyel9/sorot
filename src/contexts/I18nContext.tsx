@@ -29,69 +29,6 @@ import enLaunch from "@/i18n/locales/en/launch.json";
 import enSettings from "@/i18n/locales/en/settings.json";
 import enShortcuts from "@/i18n/locales/en/shortcuts.json";
 import enTimeline from "@/i18n/locales/en/timeline.json";
-import esCommon from "@/i18n/locales/es/common.json";
-import esDialogs from "@/i18n/locales/es/dialogs.json";
-import esEditor from "@/i18n/locales/es/editor.json";
-import esLaunch from "@/i18n/locales/es/launch.json";
-import esSettings from "@/i18n/locales/es/settings.json";
-import esShortcuts from "@/i18n/locales/es/shortcuts.json";
-import esTimeline from "@/i18n/locales/es/timeline.json";
-import frCommon from "@/i18n/locales/fr/common.json";
-import frDialogs from "@/i18n/locales/fr/dialogs.json";
-import frEditor from "@/i18n/locales/fr/editor.json";
-import frLaunch from "@/i18n/locales/fr/launch.json";
-import frSettings from "@/i18n/locales/fr/settings.json";
-import frShortcuts from "@/i18n/locales/fr/shortcuts.json";
-import frTimeline from "@/i18n/locales/fr/timeline.json";
-import deCommon from "@/i18n/locales/de/common.json";
-import deDialogs from "@/i18n/locales/de/dialogs.json";
-import deEditor from "@/i18n/locales/de/editor.json";
-import deLaunch from "@/i18n/locales/de/launch.json";
-import deSettings from "@/i18n/locales/de/settings.json";
-import deShortcuts from "@/i18n/locales/de/shortcuts.json";
-import deTimeline from "@/i18n/locales/de/timeline.json";
-import itCommon from "@/i18n/locales/it/common.json";
-import itDialogs from "@/i18n/locales/it/dialogs.json";
-import itEditor from "@/i18n/locales/it/editor.json";
-import itLaunch from "@/i18n/locales/it/launch.json";
-import itSettings from "@/i18n/locales/it/settings.json";
-import itShortcuts from "@/i18n/locales/it/shortcuts.json";
-import itTimeline from "@/i18n/locales/it/timeline.json";
-import koCommon from "@/i18n/locales/ko/common.json";
-import koDialogs from "@/i18n/locales/ko/dialogs.json";
-import koEditor from "@/i18n/locales/ko/editor.json";
-import koLaunch from "@/i18n/locales/ko/launch.json";
-import koSettings from "@/i18n/locales/ko/settings.json";
-import koShortcuts from "@/i18n/locales/ko/shortcuts.json";
-import koTimeline from "@/i18n/locales/ko/timeline.json";
-import nlCommon from "@/i18n/locales/nl/common.json";
-import nlDialogs from "@/i18n/locales/nl/dialogs.json";
-import nlEditor from "@/i18n/locales/nl/editor.json";
-import nlLaunch from "@/i18n/locales/nl/launch.json";
-import nlSettings from "@/i18n/locales/nl/settings.json";
-import nlShortcuts from "@/i18n/locales/nl/shortcuts.json";
-import nlTimeline from "@/i18n/locales/nl/timeline.json";
-import ptBRCommon from "@/i18n/locales/pt-BR/common.json";
-import ptBRDialogs from "@/i18n/locales/pt-BR/dialogs.json";
-import ptBREditor from "@/i18n/locales/pt-BR/editor.json";
-import ptBRLaunch from "@/i18n/locales/pt-BR/launch.json";
-import ptBRSettings from "@/i18n/locales/pt-BR/settings.json";
-import ptBRShortcuts from "@/i18n/locales/pt-BR/shortcuts.json";
-import ptBRTimeline from "@/i18n/locales/pt-BR/timeline.json";
-import zhCNCommon from "@/i18n/locales/zh-CN/common.json";
-import zhCNDialogs from "@/i18n/locales/zh-CN/dialogs.json";
-import zhCNEditor from "@/i18n/locales/zh-CN/editor.json";
-import zhCNLaunch from "@/i18n/locales/zh-CN/launch.json";
-import zhCNSettings from "@/i18n/locales/zh-CN/settings.json";
-import zhCNShortcuts from "@/i18n/locales/zh-CN/shortcuts.json";
-import zhCNTimeline from "@/i18n/locales/zh-CN/timeline.json";
-import zhTWCommon from "@/i18n/locales/zh-TW/common.json";
-import zhTWDialogs from "@/i18n/locales/zh-TW/dialogs.json";
-import zhTWEditor from "@/i18n/locales/zh-TW/editor.json";
-import zhTWLaunch from "@/i18n/locales/zh-TW/launch.json";
-import zhTWSettings from "@/i18n/locales/zh-TW/settings.json";
-import zhTWShortcuts from "@/i18n/locales/zh-TW/shortcuts.json";
-import zhTWTimeline from "@/i18n/locales/zh-TW/timeline.json";
 
 const LOCALE_STORAGE_KEY = "sorot.locale";
 const LEGACY_LOCALE_STORAGE_KEY = "recordly.locale";
@@ -117,87 +54,6 @@ const messages: Record<AppLocale, LocaleBundle> = {
 		dialogs: enDialogs,
 		shortcuts: enShortcuts,
 	},
-	es: {
-		common: esCommon,
-		launch: esLaunch,
-		editor: esEditor,
-		timeline: esTimeline,
-		settings: esSettings,
-		dialogs: esDialogs,
-		shortcuts: esShortcuts,
-	},
-	fr: {
-		common: frCommon,
-		launch: frLaunch,
-		editor: frEditor,
-		timeline: frTimeline,
-		settings: frSettings,
-		dialogs: frDialogs,
-		shortcuts: frShortcuts,
-	},
-	de: {
-		common: deCommon,
-		launch: deLaunch,
-		editor: deEditor,
-		timeline: deTimeline,
-		settings: deSettings,
-		dialogs: deDialogs,
-		shortcuts: deShortcuts,
-	},
-	it: {
-		common: itCommon,
-		launch: itLaunch,
-		editor: itEditor,
-		timeline: itTimeline,
-		settings: itSettings,
-		dialogs: itDialogs,
-		shortcuts: itShortcuts,
-	},
-	nl: {
-		common: nlCommon,
-		launch: nlLaunch,
-		editor: nlEditor,
-		timeline: nlTimeline,
-		settings: nlSettings,
-		dialogs: nlDialogs,
-		shortcuts: nlShortcuts,
-	},
-	ko: {
-		common: koCommon,
-		launch: koLaunch,
-		editor: koEditor,
-		timeline: koTimeline,
-		settings: koSettings,
-		dialogs: koDialogs,
-		shortcuts: koShortcuts,
-	},
-	"pt-BR": {
-		common: ptBRCommon,
-		launch: ptBRLaunch,
-		editor: ptBREditor,
-		timeline: ptBRTimeline,
-		settings: ptBRSettings,
-		dialogs: ptBRDialogs,
-		shortcuts: ptBRShortcuts,
-	},
-	"zh-CN": {
-		common: zhCNCommon,
-		launch: zhCNLaunch,
-		editor: zhCNEditor,
-		timeline: zhCNTimeline,
-		settings: zhCNSettings,
-		dialogs: zhCNDialogs,
-		shortcuts: zhCNShortcuts,
-	},
-	"zh-TW": {
-		common: zhTWCommon,
-		launch: zhTWLaunch,
-		editor: zhTWEditor,
-		timeline: zhTWTimeline,
-		settings: zhTWSettings,
-		dialogs: zhTWDialogs,
-		shortcuts: zhTWShortcuts,
-	},
 } as const;
 
 interface I18nContextValue {
@@ -217,23 +73,17 @@ function tryNormalizeLocale(locale: string | null | undefined): AppLocale | null
 		return null;
 	}
 
-	// Exact match first (e.g. "zh-CN")
+	// Exact match first (e.g. "id")
 	if (isSupportedLocale(locale)) return locale;
 
-	// Canonicalize case (e.g. "zh-cn" → "zh-CN")
+	// Canonicalize case (e.g. "ID" -> "id")
 	const canonical = SUPPORTED_LOCALES.find((l) => l.toLowerCase() === locale.toLowerCase());
 	if (canonical) return canonical;
 
-	// Handle extended subtags like "zh-Hans-CN" → try "zh-CN"
+	// Language-only fallback (e.g. "en-US" -> "en", "id-ID" -> "id").
+	// Bahasa lain yang dulu pernah dipilih tidak lagi didukung dan
+	// menghasilkan null, sehingga pemanggil bermigrasi ke Bahasa Indonesia.
 	const parts = locale.split("-");
-	if (parts.length >= 3) {
-		const langRegion = `${parts[0]}-${parts[parts.length - 1]}`;
-		if (isSupportedLocale(langRegion)) {
-			return langRegion;
-		}
-	}
-
-	// Language-only fallback (e.g. "zh" matches "zh-CN")
 	const lang = parts[0].toLowerCase();
 	const byLang = SUPPORTED_LOCALES.find((l) => l.split("-")[0].toLowerCase() === lang);
 	if (byLang) return byLang;
@@ -247,9 +97,11 @@ function getInitialLocale(): AppLocale {
 		return INITIAL_LOCALE;
 	}
 
-	const storedLocale = tryNormalizeLocale(window.localStorage.getItem(LOCALE_STORAGE_KEY));
-	if (storedLocale) {
-		return storedLocale;
+	const storedRaw = window.localStorage.getItem(LOCALE_STORAGE_KEY);
+	if (storedRaw) {
+		// Pilihan tersimpan yang bahasanya sudah tidak disediakan
+		// bermigrasi ke Bahasa Indonesia, bukan ke pilihan legacy.
+		return tryNormalizeLocale(storedRaw) ?? INITIAL_LOCALE;
 	}
 
 	const legacyLocale = tryNormalizeLocale(
@@ -326,11 +178,13 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 
 	useEffect(() => {
 		if (typeof window === "undefined") return;
-		if (!window.localStorage.getItem(LOCALE_STORAGE_KEY)) {
+		// Tulis balik bahasa yang benar-benar dipakai. Ini juga memigrasi
+		// pilihan lama yang sudah tidak didukung (mis. "de") menjadi "id",
+		// dan mengangkat pilihan legacy yang masih didukung ke kunci baru.
+		if (window.localStorage.getItem(LOCALE_STORAGE_KEY) !== locale) {
 			window.localStorage.setItem(LOCALE_STORAGE_KEY, locale);
 		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, []);
+	}, [locale]);
 
 	const t = useCallback(
 		(key: string, fallback?: string, vars?: Record<string, string | number>) => {

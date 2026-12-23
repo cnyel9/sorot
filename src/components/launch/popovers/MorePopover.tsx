@@ -20,18 +20,9 @@ import { DropdownItem, HudPopover } from "./PopoverScaffold";
 
 const POPOVER_ID = "more";
 
-const LOCALE_LABELS: Record<string, string> = {
+const LOCALE_LABELS: Record<AppLocale, string> = {
 	id: "Bahasa Indonesia",
 	en: "English",
-	de: "Deutsch",
-	es: "Español",
-	fr: "Français",
-	it: "Italiano",
-	nl: "Nederlands",
-	ko: "한국어",
-	"pt-BR": "Português",
-	"zh-CN": "簡體中文",
-	"zh-TW": "繁體中文",
 };
 
 export function MorePopover({

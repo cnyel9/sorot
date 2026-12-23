@@ -710,15 +710,6 @@ const CAPTION_LANGUAGE_OPTIONS = [
 const APP_LANGUAGE_LABELS: Record<AppLocale, string> = {
 	id: "Bahasa Indonesia",
 	en: "English",
-	es: "Español",
-	fr: "Français",
-	de: "Deutsch",
-	it: "Italiano",
-	nl: "Nederlands",
-	ko: "한국어",
-	"pt-BR": "Português",
-	"zh-CN": "簡體中文",
-	"zh-TW": "繁體中文",
 };
 
 function loadPreviewImage(url: string) {
