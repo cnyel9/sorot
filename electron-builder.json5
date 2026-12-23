@@ -1,0 +1,59 @@
+// Sorot: Windows portable ZIP only. No publish, no auto-update.
+{
+  "$schema": "https://raw.githubusercontent.com/electron-userland/electron-builder/master/packages/app-builder-lib/scheme.json",
+  "appId": "dev.levv.sorot",
+  "asar": true,
+  "asarUnpack": [
+    "node_modules/ffmpeg-static/**",
+    "node_modules/ffprobe-static/**",
+    "node_modules/uiohook-napi/**",
+    "electron/native/bin/**"
+  ],
+  "productName": "Sorot",
+  "copyright": "Copyright (c) 2026 Levv. Based on Recordly by webadderall, AGPL-3.0.",
+  "npmRebuild": true,
+  "buildDependenciesFromSource": true,
+  "compression": "normal",
+  "directories": { "output": "release" },
+  "files": [
+    "dist",
+    "!dist/wallpapers/**",
+    "dist-electron",
+    "electron/native/bin/win32-x64",
+    "!electron/native/bin/**/whisper-bench*",
+    "!electron/native/bin/**/whisper-quantize*",
+    "!electron/native/bin/**/whisper-server*",
+    "!electron/native/bin/**/whisper-vad-speech-segments*",
+    "!node_modules/ffprobe-static/bin/darwin/**",
+    "!node_modules/ffprobe-static/bin/linux/**",
+    "!node_modules/ffprobe-static/bin/win32/ia32/**",
+    "!electron/native/**/build/**",
+    "!*.png",
+    "!preview*.png",
+    "!*.md",
+    "!README.md",
+    "!CONTRIBUTING.md",
+    "!LICENSE"
+  ],
+  "extraResources": [
+    { "from": "public/wallpapers", "to": "assets/wallpapers" }
+  ],
+  "extraFiles": [
+    { "from": "LICENSE.md", "to": "LICENSE.md" },
+    { "from": "NOTICE.md", "to": "NOTICE.md" }
+  ],
+  "fileAssociations": [
+    {
+      "ext": "sorot",
+      "name": "Sorot Project",
+      "description": "Sorot Project",
+      "role": "Editor"
+    }
+  ],
+  "win": {
+    "target": ["zip"],
+    "icon": "icons/icons/win/icon.ico",
+    "executableName": "Sorot",
+    "artifactName": "Sorot-${version}-windows-${arch}.${ext}"
+  }
+}

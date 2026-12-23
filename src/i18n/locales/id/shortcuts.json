@@ -1,0 +1,16 @@
+{
+	"actions": {
+		"addAnnotation": "Tambah Anotasi",
+		"addKeyframe": "Tambah Keyframe",
+		"addSpeed": "Tambah Kecepatan",
+		"addTrim": "Tambah Potongan",
+		"addZoom": "Tambah Zoom",
+		"cycleBackward": "Anotasi Sebelumnya",
+		"cycleForward": "Anotasi Berikutnya",
+		"deleteSelected": "Hapus yang Dipilih",
+		"deleteSelectedAlt": "Hapus yang Dipilih (alt)",
+		"panTimeline": "Geser Timeline",
+		"playPause": "Putar / Jeda",
+		"zoomTimeline": "Zoom Timeline"
+	}
+}

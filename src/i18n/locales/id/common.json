@@ -1,0 +1,27 @@
+{
+	"actions": {
+		"cancel": "Batal",
+		"close": "Tutup",
+		"delete": "Hapus",
+		"done": "Selesai",
+		"export": "Ekspor",
+		"load": "Muat",
+		"redo": "Ulangi",
+		"reset": "Atur ulang",
+		"save": "Simpan",
+		"undo": "Urungkan"
+	},
+	"app": {
+		"editorTitle": "Editor Sorot",
+		"language": "Bahasa",
+		"manageRecordings": "Buka folder rekaman",
+		"name": "Sorot",
+		"subtitle": "Rekam dan edit layar",
+		"github": "Sorot di GitHub"
+	},
+	"errors": {
+		"failedToUploadImage": "Gagal mengunggah gambar",
+		"fileReadError": "Terjadi kesalahan saat membaca file.",
+		"invalidFileType": "Jenis file tidak valid"
+	}
+}

@@ -1,0 +1,41 @@
+{
+	"addSpeed": "Tambah Kecepatan (S)",
+	"annotation": {
+		"addAnnotation": "Tambah Anotasi (A)",
+		"image": "Gambar",
+		"label": "Anotasi"
+	},
+	"audio": {
+		"label": "Audio"
+	},
+	"resizeLeft": "Ubah ukuran ke kiri",
+	"resizeRight": "Ubah ukuran ke kanan",
+	"speed": {
+		"cannotPlace": "Kecepatan tidak bisa ditempatkan di sini",
+		"existsOrNoSpace": "Area kecepatan sudah ada di lokasi ini atau ruang yang tersedia tidak cukup.",
+		"label": "Kecepatan"
+	},
+	"trim": {
+		"addTrim": "Tambah Potongan (T)",
+		"cannotPlace": "Potongan tidak bisa ditempatkan di sini",
+		"existsOrNoSpace": "Potongan sudah ada di lokasi ini atau ruang yang tersedia tidak cukup.",
+		"label": "Potongan {{index}}"
+	},
+	"zoom": {
+		"addZoom": "Tambah Zoom (Z)",
+		"addedSuggestions": "Menambahkan {{count}} saran zoom berdasarkan interaksi",
+		"cannotPlace": "Zoom tidak bisa ditempatkan di sini",
+		"dwellPointsOverlap": "Titik diam yang terdeteksi tumpang tindih dengan area zoom yang sudah ada.",
+		"existsOrNoSpace": "Zoom sudah ada di lokasi ini atau ruang yang tersedia tidak cukup.",
+		"label": "Zoom {{index}}",
+		"noAutoZoomSlots": "Tidak ada slot zoom otomatis yang tersedia",
+		"noInteractionMoments": "Tidak ditemukan momen interaksi yang jelas",
+		"noTelemetry": "Tidak ada data telemetri kursor",
+		"noUsableTelemetry": "Tidak ada data telemetri kursor yang bisa digunakan",
+		"notEnoughMovement": "Rekaman tidak memiliki cukup data gerakan kursor.",
+		"recordFirst": "Rekam layar terlebih dahulu untuk membuat saran berdasarkan kursor.",
+		"suggestHandlerUnavailable": "Penangan saran zoom tidak tersedia",
+		"suggestZooms": "Sarankan Zoom dari Kursor",
+		"tryRecording": "Coba rekaman dengan jeda atau klik di sekitar aksi penting."
+	}
+}

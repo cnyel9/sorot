@@ -1,0 +1,145 @@
+name: Build Sorot Windows Portable
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-windows-portable-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Verify CMake
+        shell: pwsh
+        run: cmake --version
+
+      - name: Install dependencies without lifecycle scripts
+        shell: pwsh
+        run: npm ci --ignore-scripts
+
+      - name: Install ffmpeg-static binary
+        shell: pwsh
+        run: node scripts/install-ffmpeg-static.mjs
+
+      - name: Verify ffmpeg
+        shell: pwsh
+        run: |
+          $ffmpeg = Get-ChildItem node_modules/ffmpeg-static -Filter ffmpeg.exe -Recurse | Select-Object -First 1
+          if (-not $ffmpeg) { throw "ffmpeg.exe tidak ditemukan" }
+          & $ffmpeg.FullName -version | Select-Object -First 1
+
+      - name: Generate Sorot assets
+        shell: pwsh
+        run: |
+          pip install pillow
+          python scripts/generate-sorot-assets.py
+
+      - name: Copy web-demuxer wasm
+        shell: pwsh
+        run: |
+          $wasm = Get-ChildItem node_modules/web-demuxer -Filter web-demuxer.wasm -Recurse | Select-Object -First 1
+          if (-not $wasm) { throw "web-demuxer.wasm tidak ditemukan di dependency" }
+          New-Item -ItemType Directory -Force public/wasm | Out-Null
+          Copy-Item $wasm.FullName public/wasm/web-demuxer.wasm
+          Write-Host "wasm: $($wasm.FullName)"
+
+      - name: Remove stale uiohook build
+        shell: pwsh
+        run: |
+          if (Test-Path node_modules/uiohook-napi/build) {
+            Remove-Item -Recurse -Force node_modules/uiohook-napi/build
+          }
+
+      - name: Rebuild native app deps for Electron
+        shell: pwsh
+        run: npx electron-builder install-app-deps
+
+      - name: Build native helpers
+        shell: pwsh
+        run: npm run build:platform-native-helpers
+
+      - name: Typecheck
+        shell: pwsh
+        run: npx tsc
+
+      - name: Build renderer
+        shell: pwsh
+        run: npx vite build --config vite.config.ts
+
+      - name: Normalize and smoke electron main
+        shell: pwsh
+        run: |
+          npm run normalize:electron-main-cjs
+          npm run smoke:electron-main-cjs
+
+      - name: Package portable ZIP
+        shell: pwsh
+        run: npx electron-builder --win dir zip --x64 --publish never
+
+      - name: Smoke packaged binaries
+        shell: pwsh
+        run: npm run smoke:packaged-binaries
+
+      - name: Verify ZIP contents and checksum
+        shell: pwsh
+        run: |
+          $zip = Get-ChildItem release -Filter "Sorot-*-windows-x64.zip" | Select-Object -First 1
+          if (-not $zip) { throw "ZIP portable tidak ditemukan di release/" }
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $archive = [System.IO.Compression.ZipFile]::OpenRead($zip.FullName)
+          $names = $archive.Entries | ForEach-Object { $_.FullName }
+          $archive.Dispose()
+          $names | ForEach-Object { Write-Host $_ }
+          foreach ($required in @("Sorot.exe", "LICENSE.md", "NOTICE.md")) {
+            if ($names -notcontains $required) { throw "$required tidak ada di ZIP" }
+          }
+          if ($names | Where-Object { $_ -match "app-update\.yml" }) { throw "app-update.yml ditemukan, updater resmi bocor" }
+          if ($names | Where-Object { $_ -match "darwin" }) { throw "helper darwin bocor ke paket Windows" }
+          $hash = (Get-FileHash $zip.FullName -Algorithm SHA256).Hash.ToLower()
+          "$hash  $($zip.Name)" | Out-File -Encoding ascii "$($zip.FullName).sha256"
+          Write-Host "ZIP: $($zip.Name) $($zip.Length) byte sha256=$hash"
+          "ZIP_NAME=$($zip.Name)" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
+          "ZIP_PATH=$($zip.FullName)" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sorot-windows-x64-portable
+          path: |
+            release/Sorot-*-windows-x64.zip
+            release/Sorot-*-windows-x64.zip.sha256
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "v0.1.0-test1"
+          $notes = "Sorot 0.1.0-test1 portable Windows x64. Oleh Levv, berdasarkan Recordly v1.4.0 (AGPL-3.0). Tanpa akun, cloud, paywall, dan auto-update. Build uji pertama, belum terverifikasi di perangkat pengguna."
+          gh release view $tag 2>$null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $tag --title "Sorot 0.1.0-test1" --notes $notes --prerelease
+          }
+          gh release upload $tag $env:ZIP_PATH "$env:ZIP_PATH.sha256" --clobber

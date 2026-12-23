@@ -1,0 +1,150 @@
+{
+	"actions": {
+		"saveAgain": "Simpan Lagi",
+		"showInFolder": "Tampilkan di Folder"
+	},
+	"annotations": {
+		"active": "Aktif",
+		"alignCenter": "Rata tengah",
+		"alignLeft": "Rata kiri",
+		"alignRight": "Rata kanan",
+		"arrow": "Panah",
+		"arrowColor": "Warna Panah",
+		"arrowDirection": "Arah Panah",
+		"background": "Latar Belakang",
+		"blur": "Blur",
+		"blurStrength": "Kekuatan Blur: {{strength}}",
+		"borderRadius": "Radius Sudut",
+		"clearBackground": "Hapus Latar Belakang",
+		"deleteAnnotation": "Hapus Anotasi",
+		"fontStyle": "Gaya Font",
+		"image": "Gambar",
+		"imageUploadError": "Silakan unggah file gambar JPG, PNG, GIF, atau WebP.",
+		"imageUploadSuccess": "Gambar berhasil diunggah!",
+		"none": "Tidak ada",
+		"selectStyle": "Pilih gaya",
+		"settings": "Pengaturan Anotasi",
+		"shortcutsAndTips": "Pintasan & Tips",
+		"size": "Ukuran",
+		"solidColor": "Warna Solid (Sensor)",
+		"strokeWidth": "Ketebalan Garis: {{width}}px",
+		"supportedFormats": "Format yang didukung: JPG, PNG, GIF, WebP",
+		"text": "Teks",
+		"textColor": "Warna Teks",
+		"textContent": "Isi Teks",
+		"textPlaceholder": "Masukkan teksmu...",
+		"tipCycleBackward": "Gunakan Shift+Tab untuk berpindah mundur.",
+		"tipCycleForward": "Gunakan Tab untuk berpindah antar item yang tumpang tindih.",
+		"tipSelectAnnotation": "Pindahkan playhead ke bagian anotasi yang tumpang tindih dan pilih sebuah item.",
+		"toggleBold": "Tebal",
+		"toggleItalic": "Miring",
+		"toggleUnderline": "Garis bawah",
+		"uploadImage": "Unggah Gambar"
+	},
+	"export": {
+		"processingAudioEdits": "Memproses audio dengan editan kecepatan/overlay"
+	},
+	"exportStatus": {
+		"complete": "Ekspor selesai",
+		"completePercent": "{{percent}}% selesai",
+		"exporting": "Mengekspor",
+		"issue": "Masalah ekspor",
+		"preparing": "Menyiapkan ekspor...",
+		"renderingFile": "Merender filemu.",
+		"savedSuccessfully": "Filemu berhasil disimpan."
+	},
+	"exportTips": {
+		"autoZooms": "Tips: Matikan zoom yang diterapkan otomatis di pengaturan",
+		"cursorAppearance": "Tips: Kamu bisa menyesuaikan tampilan kursormu"
+	},
+	"feedback": {
+		"description": "Hubungi langsung atau buka issue jika ada yang rusak atau kurang.",
+		"emailLabel": "Email",
+		"openFailed": "Gagal membuka tautan.",
+		"reportIssue": "Laporkan masalah / kirim masukan",
+		"title": "Masukan & kontak",
+		"trigger": "Masukan",
+		"xLabel": "X"
+	},
+	"fontStyles": {
+		"classic": "Klasik",
+		"clean": "Bersih",
+		"deco": "Deko",
+		"editor": "Editor",
+		"modern": "Modern",
+		"simple": "Sederhana",
+		"strong": "Kuat",
+		"typewriter": "Mesin Tik"
+	},
+	"format": {
+		"gifAnimation": "Animasi GIF",
+		"gifDescription": "Gambar bergerak untuk dibagikan",
+		"mp4Description": "File video berkualitas tinggi",
+		"mp4Video": "Video MP4"
+	},
+	"gifOptions": {
+		"frameRate": "Frame Rate",
+		"loopAnimation": "Animasi Berulang",
+		"loopDescription": "GIF akan diputar terus-menerus",
+		"outputDimensions": "Hasil: {{width}} × {{height}}px",
+		"outputSize": "Ukuran Hasil"
+	},
+	"keyboardShortcuts": {
+		"customize": "Sesuaikan",
+		"customizeTooltip": "Sesuaikan pintasan",
+		"cycleAnnotations": "Berpindah Anotasi",
+		"description": "Referensi cepat untuk kontrol timeline dan editor.",
+		"panTimeline": "Geser Timeline",
+		"tab": "Tab",
+		"title": "Pintasan Keyboard",
+		"trigger": "Pintasan",
+		"zoomTimeline": "Zoom Timeline"
+	},
+	"nativeCaptureUnavailable": {
+		"confirm": "Oke",
+		"description": "Perangkatmu tidak mendukung tangkapan native. Ini bisa terjadi karena berbagai alasan yang belum kami ketahui. Ini tidak merusak Sorot, tetapi membuat penghalusan kursor tidak bisa dilakukan.",
+		"title": "Tidak ada yang rusak, tetapi kami tidak bisa merender overlay kursor bergerak."
+	},
+	"openRecordingsFolder": "Buka folder rekaman",
+	"playback": {
+		"muteUnmute": "Bisukan/Bunyikan",
+		"pause": "Jeda",
+		"play": "Putar",
+		"skipBack": "Mundur",
+		"skipForward": "Maju",
+		"volume": "Volume pratinjau"
+	},
+	"project": {
+		"discardChanges": "Buang perubahan",
+		"saveProject": "Simpan proyek",
+		"unsavedChangesDescription": "Simpan proyekmu saat ini sebelum kamu {{action}}?",
+		"unsavedChangesTitle": "Perubahan belum tersimpan",
+		"untitled": "Tanpa Judul"
+	},
+	"timeline": {
+		"collapse": "Ciutkan Timeline",
+		"expand": "Perluas Timeline"
+	},
+	"toolbar": {
+		"addLayer": "Tambah Layer",
+		"splitClip": "Belah Klip (C)"
+	},
+	"tutorial": {
+		"addTrimDesc": "Tekan T atau klik ikon gunting untuk menandai bagian yang akan dibuang.",
+		"addTrimStep": "1. Tambah Potongan",
+		"adjustDesc": "Seret tepi area merah agar menutupi persis bagian yang ingin kamu buang.",
+		"adjustStep": "2. Sesuaikan",
+		"descriptionP1": "Alat Potong bekerja dengan menentukan segmen yang ingin kamu",
+		"descriptionP2": "dari videomu.",
+		"descriptionP3": "Bagian timeline mana pun yang tertutup segmen potongan merah akan dibuang saat kamu mengekspor.",
+		"descriptionRemove": "buang",
+		"finalVideo": "Video Akhir",
+		"howTrimmingWorks": "Cara kerja pemotongan",
+		"kept": "Dipertahankan",
+		"part": "Bagian {{number}}",
+		"removed": "DIBUANG",
+		"title": "Cara Kerja Pemotongan",
+		"understanding": "Memahami cara membuang bagian video yang tidak diinginkan.",
+		"visualExample": "Contoh Visual"
+	}
+}
