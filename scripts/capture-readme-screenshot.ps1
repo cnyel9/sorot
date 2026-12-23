@@ -39,6 +39,9 @@ public static class SorotWindowFinder
     [DllImport("user32.dll")]
     public static extern bool SetCursorPos(int x, int y);
 
+    [DllImport("user32.dll")]
+    public static extern bool SetForegroundWindow(IntPtr hWnd);
+
     [StructLayout(LayoutKind.Sequential)]
     public struct RECT
     {
@@ -105,6 +108,24 @@ function Test-ImageHasContent {
     return $colors.Count -gt 60
 }
 
+function Test-ImageHasRecordButton {
+    param([System.Drawing.Bitmap]$Bitmap)
+    # Tombol rekam Sorot berwarna merah terang. Tanpa piksel merah ini,
+    # gambar pasti bukan bar Sorot (mis. jendela konsol runner yang
+    # menutupi layar), walau warnanya beragam.
+    $red = 0
+    for ($y = 0; $y -lt $Bitmap.Height; $y += 2) {
+        for ($x = 0; $x -lt $Bitmap.Width; $x += 2) {
+            $c = $Bitmap.GetPixel($x, $y)
+            if ($c.R -gt 180 -and $c.G -lt 120 -and ($c.R - $c.G) -gt 80) {
+                $red++
+                if ($red -gt 30) { return $true }
+            }
+        }
+    }
+    return $false
+}
+
 function Get-BarCropRect {
     param($Window, [int]$OriginX, [int]$OriginY)
     # Bar perekam berada di tengah bawah jendela Sorot.
@@ -135,14 +156,40 @@ try {
 
     # Beri waktu renderer menggambar bar, dan jauhkan penunjuk dari bar.
     [void][SorotWindowFinder]::SetCursorPos(8, 8)
-    Start-Sleep -Seconds 4
+    [void][SorotWindowFinder]::SetForegroundWindow($window.Handle)
+    Start-Sleep -Seconds 8
     $window = Get-SorotWindow
     if (-not $window) { throw "Jendela Sorot hilang sebelum dipotret" }
 
     $outDir = Split-Path -Parent $OutPath
     if ($outDir) { New-Item -ItemType Directory -Force $outDir | Out-Null }
 
-    # Cara 1: potret layar sungguhan, dipotong ke area bar.
+    # Cara 1: PrintWindow langsung dari jendela Sorot. Ini tidak peduli
+    # jendela lain (mis. konsol runner) menutupi layar.
+    $windowBitmap = New-Object System.Drawing.Bitmap($window.Width, $window.Height)
+    $windowGraphics = [System.Drawing.Graphics]::FromImage($windowBitmap)
+    $hdc = $windowGraphics.GetHdc()
+    # 2 = PW_RENDERFULLCONTENT, perlu untuk jendela Chromium/Electron.
+    $printed = [SorotWindowFinder]::PrintWindow($window.Handle, $hdc, 2)
+    $windowGraphics.ReleaseHdc($hdc)
+    $windowGraphics.Dispose()
+    if ($printed) {
+        $printCropRect = Get-BarCropRect -Window $window -OriginX 0 -OriginY 0
+        $printCropped = $windowBitmap.Clone($printCropRect, $windowBitmap.PixelFormat)
+        if ((Test-ImageHasContent -Bitmap $printCropped) -and (Test-ImageHasRecordButton -Bitmap $printCropped)) {
+            $printCropped.Save($OutPath, [System.Drawing.Imaging.ImageFormat]::Png)
+            $printCropped.Dispose()
+            $windowBitmap.Dispose()
+            Write-Host "Screenshot PrintWindow tersimpan: $OutPath"
+            return
+        }
+        $printCropped.Save("screenshot-debug-printwindow.png", [System.Drawing.Imaging.ImageFormat]::Png)
+        $printCropped.Dispose()
+        Write-Host "PrintWindow tidak menunjukkan bar Sorot, mencoba potret layar"
+    }
+    $windowBitmap.Dispose()
+
+    # Cara 2: potret layar sungguhan, dipotong ke area bar.
     $screen = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
     $screenBitmap = New-Object System.Drawing.Bitmap($screen.Width, $screen.Height)
     $graphics = [System.Drawing.Graphics]::FromImage($screenBitmap)
@@ -154,7 +201,7 @@ try {
     $cropped = $screenBitmap.Clone($cropRect, $screenBitmap.PixelFormat)
     $screenBitmap.Dispose()
 
-    if (Test-ImageHasContent -Bitmap $cropped) {
+    if ((Test-ImageHasContent -Bitmap $cropped) -and (Test-ImageHasRecordButton -Bitmap $cropped)) {
         $cropped.Save($OutPath, [System.Drawing.Imaging.ImageFormat]::Png)
         $cropped.Dispose()
         Write-Host "Screenshot layar tersimpan: $OutPath"
@@ -162,31 +209,7 @@ try {
     }
     $cropped.Save("screenshot-debug-screen.png", [System.Drawing.Imaging.ImageFormat]::Png)
     $cropped.Dispose()
-    Write-Host "Potret layar terlihat kosong, mencoba PrintWindow"
-
-    # Cara 2: PrintWindow langsung dari jendela Sorot.
-    $windowBitmap = New-Object System.Drawing.Bitmap($window.Width, $window.Height)
-    $windowGraphics = [System.Drawing.Graphics]::FromImage($windowBitmap)
-    $hdc = $windowGraphics.GetHdc()
-    # 2 = PW_RENDERFULLCONTENT, perlu untuk jendela Chromium/Electron.
-    $printed = [SorotWindowFinder]::PrintWindow($window.Handle, $hdc, 2)
-    $windowGraphics.ReleaseHdc($hdc)
-    $windowGraphics.Dispose()
-    if (-not $printed) { throw "PrintWindow gagal" }
-
-    $printCropRect = Get-BarCropRect -Window $window -OriginX 0 -OriginY 0
-    $printCropped = $windowBitmap.Clone($printCropRect, $windowBitmap.PixelFormat)
-    $windowBitmap.Dispose()
-
-    if (Test-ImageHasContent -Bitmap $printCropped) {
-        $printCropped.Save($OutPath, [System.Drawing.Imaging.ImageFormat]::Png)
-        $printCropped.Dispose()
-        Write-Host "Screenshot PrintWindow tersimpan: $OutPath"
-        return
-    }
-    $printCropped.Save("screenshot-debug-printwindow.png", [System.Drawing.Imaging.ImageFormat]::Png)
-    $printCropped.Dispose()
-    throw "Screenshot Sorot kosong dari layar maupun PrintWindow"
+    throw "Bar Sorot tidak terlihat dari PrintWindow maupun potret layar"
 }
 finally {
     Get-Process -Name "Sorot" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue

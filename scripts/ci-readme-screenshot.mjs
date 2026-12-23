@@ -7,10 +7,10 @@
 // dilakukan sekali dari dalam build Windows yang sudah berjalan, memakai
 // Sorot.exe hasil build itu sendiri.
 //
-// Skrip ini no-op di luar GitHub Actions, di luar Windows, dan setelah
-// docs/screenshot.png ada serta locale yang tersisa hanya en dan id.
-// Untuk memperbarui screenshot, hapus docs/screenshot.png lalu jalankan
-// build lagi.
+// Skrip ini no-op di luar GitHub Actions dan di luar Windows. Di dalam
+// build Windows ia selalu memotret ulang bar Sorot dari Sorot.exe hasil
+// build, dan hanya commit bila PNG-nya berubah atau masih ada folder
+// locale lama yang harus dihapus.
 import { execFileSync, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -33,10 +33,6 @@ const extraLocales = fs
 	.filter((entry) => entry.isDirectory() && !["en", "id"].includes(entry.name))
 	.map((entry) => entry.name);
 
-if (fs.existsSync(screenshotPath) && extraLocales.length === 0) {
-	log("screenshot sudah ada dan locale hanya en/id, lewati");
-	process.exit(0);
-}
 
 function findSorotExe(dir) {
 	for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
