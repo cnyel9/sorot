@@ -139,6 +139,17 @@ function Get-BarCropRect {
 $process = $null
 try {
     if (-not (Test-Path $ExePath)) { throw "Sorot.exe tidak ditemukan: $ExePath" }
+
+    # Bar Sorot secara bawaan disembunyikan dari tangkapan layar supaya
+    # tidak ikut terekam. Untuk screenshot README, pakai pengaturan resmi
+    # "tampilkan bar di rekaman" sebelum aplikasi dibuka.
+    foreach ($appName in @("Sorot", "sorot")) {
+        $userDataDir = Join-Path $env:APPDATA $appName
+        New-Item -ItemType Directory -Force $userDataDir | Out-Null
+        '{"hiddenFromCapture": false}' |
+            Out-File -Encoding utf8 (Join-Path $userDataDir "hud-overlay-settings.json")
+    }
+
     $process = Start-Process -FilePath $ExePath -PassThru
 
     $window = $null

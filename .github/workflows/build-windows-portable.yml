@@ -21,6 +21,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Pastikan hanya bahasa English dan Indonesia yang terkemas
+        shell: pwsh
+        run: |
+          $localesDir = "src/i18n/locales"
+          Get-ChildItem $localesDir -Directory |
+            Where-Object { $_.Name -notin @("en", "id") } |
+            ForEach-Object {
+              Write-Host "Menghapus locale tak terpakai: $($_.Name)"
+              Remove-Item -Recurse -Force $_.FullName
+            }
+          $remaining = (Get-ChildItem $localesDir -Directory).Name | Sort-Object
+          Write-Host "Locale tersisa: $($remaining -join ', ')"
+          if (($remaining -join ',') -ne "en,id") { throw "Locale harus tepat en dan id" }
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -79,6 +93,10 @@ jobs:
         shell: pwsh
         run: npm run build:platform-native-helpers
 
+      - name: Periksa bahasa English dan Indonesia
+        shell: pwsh
+        run: npm run i18n:check
+
       - name: Typecheck
         shell: pwsh
         run: npx tsc
@@ -122,6 +140,27 @@ jobs:
           "ZIP_NAME=$($zip.Name)" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
           "ZIP_PATH=$($zip.FullName)" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
 
+      - name: Tangkap screenshot asli Sorot untuk README
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem release -Filter "Sorot.exe" -Recurse | Select-Object -First 1
+          if (-not $exe) { throw "Sorot.exe hasil build tidak ditemukan di release/" }
+          Write-Host "Menjalankan $($exe.FullName)"
+          & ./scripts/capture-readme-screenshot.ps1 -ExePath $exe.FullName -OutPath "docs/screenshot.png"
+          $shot = Get-Item "docs/screenshot.png"
+          if ($shot.Length -lt 8000) { throw "Screenshot terlalu kecil: $($shot.Length) byte" }
+          Write-Host "Screenshot: $($shot.Length) byte"
+
+      - name: Upload screenshot debug bila tangkapan gagal
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sorot-screenshot-debug
+          path: |
+            docs/screenshot.png
+            screenshot-debug-*.png
+          if-no-files-found: ignore
+
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
@@ -129,6 +168,7 @@ jobs:
           path: |
             release/Sorot-*-windows-x64.zip
             release/Sorot-*-windows-x64.zip.sha256
+            docs/screenshot.png
           if-no-files-found: error
 
       - name: Publish GitHub Release
@@ -136,10 +176,25 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $tag = "v0.1.0-test1"
-          $notes = "Sorot 0.1.0-test1 portable Windows x64. Oleh Levv, berdasarkan Recordly v1.4.0 (AGPL-3.0). Tanpa akun, cloud, paywall, dan auto-update. Build uji pertama, belum terverifikasi di perangkat pengguna."
+          $tag = "v0.1.0-test2"
+          $notes = "Sorot 0.1.0-test2 portable Windows x64. Oleh Levv, berdasarkan Recordly v1.4.0 (AGPL-3.0). Bahasa hanya Bahasa Indonesia dan English. Tanpa akun, cloud, paywall, dan auto-update. Build uji kedua, belum terverifikasi di perangkat pengguna."
           gh release view $tag 2>$null
           if ($LASTEXITCODE -ne 0) {
-            gh release create $tag --title "Sorot 0.1.0-test1" --notes $notes --prerelease
+            gh release create $tag --title "Sorot 0.1.0-test2" --notes $notes --prerelease
           }
           gh release upload $tag $env:ZIP_PATH "$env:ZIP_PATH.sha256" --clobber
+
+      - name: Commit screenshot README dan penghapusan locale lama
+        shell: pwsh
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/screenshot.png src/i18n/locales
+          git diff --cached --quiet
+          if ($LASTEXITCODE -eq 0) {
+            Write-Host "Tidak ada perubahan screenshot atau locale untuk di-commit"
+            exit 0
+          }
+          git status --short
+          git commit -m "docs: screenshot asli Sorot dan hapus locale selain EN/ID [skip ci]"
+          git push origin HEAD:main
